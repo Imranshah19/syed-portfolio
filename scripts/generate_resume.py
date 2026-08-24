@@ -22,7 +22,7 @@ PHOTO_PATH = Path(__file__).resolve().parent / "assets" / "resume_photo.jpg"
 PAGE_W, PAGE_H = letter
 MARGIN_X = 0.65 * 72
 MARGIN_TOP = 0.55 * 72
-MARGIN_BOTTOM = 0.35 * 72
+MARGIN_BOTTOM = 0.18 * 72
 CONTENT_W = PAGE_W - 2 * MARGIN_X
 
 NAVY = HexColor("#1E3A5F")
@@ -88,7 +88,7 @@ class ResumeDoc:
         text_baseline = bar_bottom + (bar_h - 10) / 2 + 1.3
         self.c.drawString(MARGIN_X, text_baseline, title.upper())
         self.c.setFillColor(BLACK)
-        self.y = bar_bottom - 7
+        self.y = bar_bottom - 10
 
     def callout_box(self, title_line: str, sub_line: str):
         pad = 6
