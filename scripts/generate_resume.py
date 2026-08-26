@@ -22,7 +22,7 @@ PHOTO_PATH = Path(__file__).resolve().parent / "assets" / "resume_photo.jpg"
 PAGE_W, PAGE_H = letter
 MARGIN_X = 0.65 * 72
 MARGIN_TOP = 0.55 * 72
-MARGIN_BOTTOM = 0.12 * 72
+MARGIN_BOTTOM = 0.18 * 72
 CONTENT_W = PAGE_W - 2 * MARGIN_X
 
 NAVY = HexColor("#1E3A5F")
@@ -112,7 +112,7 @@ class ResumeDoc:
         self.c.setFillColor(NAVY_DARK)
         self.c.drawCentredString(PAGE_W / 2, ty, sub_line)
         self.c.setFillColor(BLACK)
-        self.y = box_bottom - 4
+        self.y = box_bottom - 6
 
     def draw_triangle_marker(self, x: float, y: float, color, size: float = 4.2):
         self.c.setFillColor(color)
@@ -124,7 +124,7 @@ class ResumeDoc:
         p.close()
         self.c.drawPath(p, stroke=0, fill=1)
 
-    def paragraph(self, text: str, font=FONT_BODY, size=9.6, leading=11.6, color=SLATE):
+    def paragraph(self, text: str, font=FONT_BODY, size=9.6, leading=12.0, color=SLATE):
         lines = self.wrap(text, font, size, CONTENT_W)
         self.c.setFont(font, size)
         self.c.setFillColor(color)
@@ -165,6 +165,7 @@ class ResumeDoc:
         self.y -= 12.5
         for b in bullets:
             self.bullet(b)
+        self.y -= 2
 
     def project_entry(self, title: str, badge: str | None, desc: str, tech: str):
         self.ensure_space(15)
@@ -183,13 +184,13 @@ class ResumeDoc:
         self.ensure_space(12)
         self.c.drawString(MARGIN_X, self.y, tech)
         self.c.setFillColor(BLACK)
-        self.y -= 11
+        self.y -= 14
 
-    def tag_line(self, tags: list[str], font=FONT_BODY, size=9, leading=12.0):
+    def tag_line(self, tags: list[str], font=FONT_BODY, size=9, leading=12.5):
         text = "   |   ".join(tags)
         self.paragraph(text, font=font, size=size, leading=leading, color=SLATE)
 
-    def education_entry(self, degree: str, school: str, period: str, detail: str):
+    def education_entry(self, degree: str, school: str, period: str):
         self.ensure_space(14)
         self.c.setFont(FONT_BODY_BOLD, 9.8)
         self.c.setFillColor(BLACK)
@@ -202,8 +203,7 @@ class ResumeDoc:
         self.c.setFillColor(ACCENT)
         self.c.drawString(MARGIN_X, self.y, school)
         self.c.setFillColor(BLACK)
-        self.y -= 11.5
-        self.paragraph(detail, size=8.9, leading=11.5, color=MUTED)
+        self.y -= 14
 
     # -- header with link annotations ---------------------------------------
     def draw_link_segment(self, x: float, y: float, label: str, value: str,
@@ -468,27 +468,21 @@ def build() -> Path:
         "Master of Human Resources Management (MHRM)",
         "University of Karachi",
         "2011 - 2013",
-        "Faculty of Management & Administrative Sciences (Dept. of Public Administration). "
-        "HR Strategy, Organizational Behavior, Labor Law, Compensation Management, Leadership & "
-        "Governance.",
     )
     doc.education_entry(
         "Bachelor of Commerce (B.Com)",
         "University of Karachi",
         "2007 - 2009",
-        "Business Administration, Accounting, Economics, Organizational Management.",
     )
     doc.education_entry(
         "Higher Secondary Certificate (HSC) -- Pre-Medical",
         "Board of Intermediate Education, Karachi",
         "2004",
-        "Science Group (Physics, Chemistry, Biology).",
     )
     doc.education_entry(
         "Secondary School Certificate (SSC) -- Science",
         "Board of Secondary Education, Karachi",
         "2001",
-        "Science Group (Mathematics, Physics, Chemistry, Biology).",
     )
 
     doc.section_header("Professional Development & Certifications")
