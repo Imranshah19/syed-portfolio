@@ -22,7 +22,7 @@ PHOTO_PATH = Path(__file__).resolve().parent / "assets" / "resume_photo.jpg"
 PAGE_W, PAGE_H = letter
 MARGIN_X = 0.65 * 72
 MARGIN_TOP = 0.55 * 72
-MARGIN_BOTTOM = 0.18 * 72
+MARGIN_BOTTOM = 0.12 * 72
 CONTENT_W = PAGE_W - 2 * MARGIN_X
 
 NAVY = HexColor("#1E3A5F")
@@ -112,7 +112,7 @@ class ResumeDoc:
         self.c.setFillColor(NAVY_DARK)
         self.c.drawCentredString(PAGE_W / 2, ty, sub_line)
         self.c.setFillColor(BLACK)
-        self.y = box_bottom - 6
+        self.y = box_bottom - 4
 
     def draw_triangle_marker(self, x: float, y: float, color, size: float = 4.2):
         self.c.setFillColor(color)
@@ -124,7 +124,7 @@ class ResumeDoc:
         p.close()
         self.c.drawPath(p, stroke=0, fill=1)
 
-    def paragraph(self, text: str, font=FONT_BODY, size=9.6, leading=12.0, color=SLATE):
+    def paragraph(self, text: str, font=FONT_BODY, size=9.6, leading=11.6, color=SLATE):
         lines = self.wrap(text, font, size, CONTENT_W)
         self.c.setFont(font, size)
         self.c.setFillColor(color)
@@ -134,7 +134,7 @@ class ResumeDoc:
             self.y -= leading
         self.c.setFillColor(BLACK)
 
-    def bullet(self, text: str, font=FONT_BODY, size=9.4, leading=12.0, indent=14):
+    def bullet(self, text: str, font=FONT_BODY, size=9.4, leading=10.8, indent=14):
         bullet_x = MARGIN_X + indent
         max_width = CONTENT_W - indent
         lines = self.wrap(text, font, size, max_width)
@@ -165,7 +165,6 @@ class ResumeDoc:
         self.y -= 12.5
         for b in bullets:
             self.bullet(b)
-        self.y -= 2
 
     def project_entry(self, title: str, badge: str | None, desc: str, tech: str):
         self.ensure_space(15)
@@ -184,9 +183,9 @@ class ResumeDoc:
         self.ensure_space(12)
         self.c.drawString(MARGIN_X, self.y, tech)
         self.c.setFillColor(BLACK)
-        self.y -= 14
+        self.y -= 11
 
-    def tag_line(self, tags: list[str], font=FONT_BODY, size=9, leading=12.5):
+    def tag_line(self, tags: list[str], font=FONT_BODY, size=9, leading=12.0):
         text = "   |   ".join(tags)
         self.paragraph(text, font=font, size=size, leading=leading, color=SLATE)
 
@@ -205,7 +204,6 @@ class ResumeDoc:
         self.c.setFillColor(BLACK)
         self.y -= 11.5
         self.paragraph(detail, size=8.9, leading=11.5, color=MUTED)
-        self.y -= 2
 
     # -- header with link annotations ---------------------------------------
     def draw_link_segment(self, x: float, y: float, label: str, value: str,
@@ -347,6 +345,8 @@ def build() -> Path:
         "Developed UAE labour-law automation (WPS, gratuity, MOHRE) with 39/39 compliance tests passing.",
         "Implemented KPI-based performance management with real-time data dashboards for management visibility.",
         "Maintained full regulatory compliance across all HR operations with zero compliance violations.",
+        "Built an AI-powered HR policy assistant using Claude's Model Context Protocol (MCP), giving "
+        "employees natural-language access to HR compliance rules grounded in real jurisdiction data.",
     ]:
         doc.bullet(item)
 
@@ -416,6 +416,13 @@ def build() -> Path:
         "FastAPI - Next.js 14 - PostgreSQL - Redis - Docker",
     )
     doc.project_entry(
+        "NEXA HR Expert -- AI Policy Assistant for Claude",
+        "OAuth-gated, 7 tools live",
+        "AI-powered HR policy assistant built on Claude's Model Context Protocol (MCP), enabling "
+        "natural-language HR compliance Q&A grounded in real Pakistan labor-law data (FBR, EOBI).",
+        "MCP - RAG - Python",
+    )
+    doc.project_entry(
         "NEXA HR Agents -- AI Agent Suite",
         "35/35 evals passing",
         "10 AI HR agents (leave, payroll, recruitment, onboarding, offboarding, analytics, and more) "
@@ -453,7 +460,7 @@ def build() -> Path:
         "AI-Powered HRIS", "HR Data Analytics", "Automated Reporting", "AI Recruitment Tools",
         "Workforce Forecasting", "Attrition Prediction", "Process Automation",
         "AI Performance Tracking", "Python / FastAPI", "Next.js", "PostgreSQL", "Docker",
-        "LLM / AI Agents",
+        "LLM / AI Agents", "MCP (Model Context Protocol)",
     ])
 
     doc.section_header("Education")
