@@ -1,11 +1,24 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Code2, ExternalLink, Star } from "lucide-react";
+import Link from "next/link";
+import { Code2, ExternalLink, FileText, Star } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-const projects = [
+type Project = {
+  title: string;
+  subtitle: string;
+  flagship: boolean;
+  description: string;
+  metric: string | null;
+  tech: string[];
+  code: string | null;
+  demo: string | null;
+  caseStudy?: string;
+};
+
+const projects: Project[] = [
   {
     title: "NEXA HR",
     subtitle: "Production HRMS",
@@ -16,6 +29,18 @@ const projects = [
     tech: ["FastAPI", "Next.js 14", "PostgreSQL", "Redis", "Docker", "TypeScript"],
     code: "https://github.com/Imranshah19/nexa-hr",
     demo: null,
+  },
+  {
+    title: "NEXA HR Expert",
+    subtitle: "MCP Server for Claude — HR Policy RAG",
+    flagship: false,
+    description:
+      "Connector-native MCP gateway exposing HR policy Q&A to Claude.ai: OAuth 2.1 + session-token gated tools, Neon Postgres + pgvector semantic search over a Pakistan FBR/EOBI-aware policy corpus, live over a Cloudflare tunnel demo.",
+    metric: "7 MCP tools, OAuth-gated",
+    tech: ["FastMCP", "Neon Postgres", "pgvector", "OAuth 2.1", "fastembed", "Python"],
+    code: null,
+    demo: null,
+    caseStudy: "/blog/nexa-hr-mcp-server",
   },
   {
     title: "NEXA HR Agents",
@@ -156,18 +181,20 @@ export default function Projects() {
 
               {/* Links */}
               <div className="flex gap-2 pt-1 border-t border-white/10">
-                <a
-                  href={project.code}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={cn(
-                    buttonVariants({ variant: "outline", size: "sm" }),
-                    "gap-1.5"
-                  )}
-                >
-                  <Code2 size={13} />
-                  Code
-                </a>
+                {project.code && (
+                  <a
+                    href={project.code}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={cn(
+                      buttonVariants({ variant: "outline", size: "sm" }),
+                      "gap-1.5"
+                    )}
+                  >
+                    <Code2 size={13} />
+                    Code
+                  </a>
+                )}
                 {project.demo && (
                   <a
                     href={project.demo}
@@ -178,6 +205,15 @@ export default function Projects() {
                     <ExternalLink size={13} />
                     Live Demo
                   </a>
+                )}
+                {project.caseStudy && (
+                  <Link
+                    href={project.caseStudy}
+                    className={cn(buttonVariants({ size: "sm" }), "gap-1.5")}
+                  >
+                    <FileText size={13} />
+                    Case Study
+                  </Link>
                 )}
               </div>
             </motion.div>
