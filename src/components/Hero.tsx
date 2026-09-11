@@ -36,7 +36,7 @@ export default function Hero() {
               className="glass inline-flex items-center gap-2 rounded-full px-3 py-1 text-xs text-slate-300 mb-6"
             >
               <MapPin size={12} className="text-blue-400" />
-              Open to UAE &amp; Germany opportunities
+              Open to international relocation
             </motion.div>
 
             <motion.h1

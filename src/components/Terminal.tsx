@@ -16,7 +16,7 @@ const LINES: Line[] = [
   { type: "prompt", text: "status" },
   {
     type: "output",
-    text: "10+ yrs HR  ×  full-stack AI  →  open to UAE & Germany",
+    text: "10+ yrs HR  ×  full-stack AI  →  open to international relocation",
   },
 ];
 

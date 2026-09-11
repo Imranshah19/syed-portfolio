@@ -179,8 +179,9 @@ export default function Contact() {
             className="space-y-4"
           >
             <p className="text-muted-foreground leading-relaxed mb-6">
-              Open to full-time HR-Tech roles in UAE and Germany, freelance
-              projects, and collaboration on AI-driven HR systems. Feel free to
+              Open to full-time HR-Tech roles internationally (open to
+              relocation), freelance projects, and collaboration on AI-driven
+              HR systems. Feel free to
               reach out through any channel below.
             </p>
             {contactLinks.map(({ icon: Icon, label, value, href }) => (

@@ -39,7 +39,7 @@ export default function Footer() {
               AI-Powered HR Professional &amp; HR-Tech Developer
             </p>
             <p className="mt-1 text-xs" style={{ color: "rgba(100,116,139,1)" }}>
-              Karachi · Open to UAE &amp; Germany
+              Karachi · Open to international relocation
             </p>
           </div>
 

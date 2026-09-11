@@ -7,7 +7,7 @@ const highlights = [
   { icon: Briefcase, label: "10+ Years", sub: "HR Management" },
   { icon: GraduationCap, label: "MHRM", sub: "University of Karachi" },
   { icon: Code2, label: "Full-Stack", sub: "AI Developer" },
-  { icon: MapPin, label: "Karachi, PK", sub: "Open to UAE & Germany" },
+  { icon: MapPin, label: "Karachi, PK", sub: "Open to international relocation" },
 ];
 
 const inView = (delay = 0) => ({

@@ -22,7 +22,7 @@ const siteUrl =
 
 const title = "Syed Imran Shah | AI-Powered HR Professional & HR-Tech Developer";
 const description =
-  "MHRM + 10 years HR experience + full-stack AI development. Building production-grade HRMS and HR AI agents (NEXA HR). Open to UAE & Germany opportunities.";
+  "MHRM + 10 years HR experience + full-stack AI development. Building production-grade HRMS and HR AI agents (NEXA HR). Open to international relocation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),

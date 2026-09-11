@@ -102,7 +102,7 @@ export default function Image() {
             color: "#475569",
           }}
         >
-          Karachi · Open to UAE &amp; Germany
+          Karachi · Open to international relocation
         </div>
       </div>
     ),
