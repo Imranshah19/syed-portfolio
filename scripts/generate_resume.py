@@ -27,6 +27,7 @@ CONTENT_W = PAGE_W - 2 * MARGIN_X
 
 NAVY = HexColor("#1E3A5F")
 NAVY_DARK = HexColor("#13283D")
+NAVY_DEEP = HexColor("#0B1728")
 SLATE = HexColor("#334155")
 MUTED = HexColor("#64748B")
 ACCENT = HexColor("#2563EB")
@@ -35,7 +36,8 @@ GOLD = HexColor("#C8A149")
 WHITE = HexColor("#FFFFFF")
 BLACK = HexColor("#111111")
 
-HEADER_BAND_H = 128
+HEADER_BAND_H = 104
+CONTACT_STRIP_H = 36
 
 FONT_BODY = "Helvetica"
 FONT_BODY_BOLD = "Helvetica-Bold"
@@ -276,38 +278,52 @@ class ResumeDoc:
                            "Human Resource Management  -  HR Technology  -  People Analytics")
         self.y -= 12
         self.c.drawString(MARGIN_X, self.y,
-                           "MHRM  -  10+ Years Experience  -  Gulf Experience  -  Open to relocation: UAE & Germany")
+                           "MHRM  -  10+ Years Experience  -  Gulf Experience  -  Open to international relocation")
         self.y -= 14
 
-        gap = 18
+        # -- contact strip: darker band separating identity from contact links
+        strip_top = band_bottom
+        strip_bottom = strip_top - CONTACT_STRIP_H
+        self.c.setFillColor(NAVY_DEEP)
+        self.c.rect(0, strip_bottom, PAGE_W, CONTACT_STRIP_H, stroke=0, fill=1)
+        self.c.setStrokeColor(GOLD)
+        self.c.setLineWidth(0.8)
+        self.c.line(0, strip_top, PAGE_W, strip_top)
+
+        gap = 14
+        fs = 8.6
+        self.y = strip_top - 13.5
         x = MARGIN_X
         x = self.draw_link_segment(x, self.y, "Phone", "+92-333-2455770",
-                                    "tel:+923332455770", label_color=GOLD, value_color=GOLD)
+                                    "tel:+923332455770", size=fs, label_color=GOLD, value_color=WHITE)
         x += gap
         x = self.draw_link_segment(x, self.y, "Email", "syed.is1990@gmail.com",
-                                    "mailto:syed.is1990@gmail.com", label_color=GOLD, value_color=GOLD)
+                                    "mailto:syed.is1990@gmail.com", size=fs, label_color=GOLD, value_color=WHITE)
         x += gap
         x = self.draw_link_segment(x, self.y, "LinkedIn", "in/syed-imran-shah-5894882ba",
                                     "https://linkedin.com/in/syed-imran-shah-5894882ba",
-                                    label_color=GOLD, value_color=GOLD)
-        self.y -= 13.5
+                                    size=fs, label_color=GOLD, value_color=WHITE)
+        self.y -= 13
 
         x = MARGIN_X
         x = self.draw_link_segment(x, self.y, "Portfolio", "syed-portfolio-mu.vercel.app",
-                                    "https://syed-portfolio-mu.vercel.app", label_color=GOLD, value_color=GOLD)
+                                    "https://syed-portfolio-mu.vercel.app", size=fs, label_color=GOLD, value_color=WHITE)
         x += gap
         x = self.draw_link_segment(x, self.y, "GitHub", "github.com/Imranshah19",
-                                    "https://github.com/Imranshah19", label_color=GOLD, value_color=GOLD)
+                                    "https://github.com/Imranshah19", size=fs, label_color=GOLD, value_color=WHITE)
         x += gap
         x = self.draw_link_segment(x, self.y, "Fiverr", "fiverr.com/syedio",
-                                    "https://www.fiverr.com/syedio", label_color=GOLD, value_color=GOLD)
-        self.y -= 13.5
-
-        self.c.setFont(FONT_BODY, 9)
+                                    "https://www.fiverr.com/syedio", size=fs, label_color=GOLD, value_color=WHITE)
+        x += gap
+        self.c.setFont(FONT_BODY, fs)
         self.c.setFillColor(GOLD)
-        self.c.drawString(MARGIN_X, self.y, "Location: North Karachi, Pakistan")
+        self.c.drawString(x, self.y, "Location: ")
+        x += self.c.stringWidth("Location: ", FONT_BODY, fs)
+        self.c.setFillColor(WHITE)
+        self.c.drawString(x, self.y, "North Karachi, Pakistan")
+
         self.c.setFillColor(BLACK)
-        self.y = band_bottom - 16
+        self.y = strip_bottom - 14
 
 
 def build() -> Path:
@@ -334,8 +350,8 @@ def build() -> Path:
 
     doc.section_header("Key Achievements")
     for item in [
-        "Managed complete HR operations -- recruitment, onboarding, payroll, attendance, and "
-        "compliance -- for a workforce of 40+ employees at Valitex (Pvt) Ltd.",
+        "Managed end-to-end HR operations -- recruitment, onboarding, payroll, attendance, and "
+        "compliance -- across the entire workforce at Valitex (Pvt) Ltd.",
         "Gained Gulf experience at Al-Aren Construction Company, Saudi Arabia, managing office "
         "administration and document control operations.",
         "Designed and shipped NEXA HR, a production-grade HRMS (payroll, attendance, recruitment, "
@@ -398,7 +414,7 @@ def build() -> Path:
         "Valitex (Pvt) Limited -- Karachi, Pakistan",
         "2013 - 2015",
         [
-            "Managed HR and administrative operations for 40+ employees in a textile manufacturing "
+            "Managed company-wide HR and administrative operations for a textile manufacturing "
             "and export company.",
             "Handled the complete recruitment cycle -- job posting, screening, interviewing, and "
             "onboarding.",
