@@ -300,8 +300,8 @@ class ResumeDoc:
         x = self.draw_link_segment(x, self.y, "Email", "syed.is1990@gmail.com",
                                     "mailto:syed.is1990@gmail.com", size=fs, label_color=GOLD, value_color=WHITE)
         x += gap
-        x = self.draw_link_segment(x, self.y, "LinkedIn", "in/syed-imran-shah-5894882ba",
-                                    "https://linkedin.com/in/syed-imran-shah-5894882ba",
+        x = self.draw_link_segment(x, self.y, "LinkedIn", "in/syed-imran-shah-hr",
+                                    "https://linkedin.com/in/syed-imran-shah-hr",
                                     size=fs, label_color=GOLD, value_color=WHITE)
         self.y -= 13
 
