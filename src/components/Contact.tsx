@@ -23,7 +23,7 @@ const contactLinks = [
     icon: ExternalLink,
     label: "LinkedIn",
     value: "syed-imran-shah",
-    href: "https://www.linkedin.com/in/syed-imran-shah-5894882ba",
+    href: "https://www.linkedin.com/in/syed-imran-shah-hr",
   },
   {
     icon: ExternalLink,

@@ -11,7 +11,7 @@ const navLinks = [
 
 const socialLinks = [
   { label: "GitHub", href: "https://github.com/Imranshah19" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/syed-imran-shah-5894882ba" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/syed-imran-shah-hr" },
   { label: "Fiverr", href: "https://www.fiverr.com/syedio" },
   { label: "WhatsApp", href: "https://wa.me/923332455770" },
 ];
