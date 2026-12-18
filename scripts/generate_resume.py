@@ -79,7 +79,8 @@ class ResumeDoc:
     # -- content primitives -------------------------------------------------
     def section_header(self, title: str):
         bar_h = 14
-        self.ensure_space(bar_h + 10)
+        # Keep the header with at least a few lines of its content (no orphaned headers).
+        self.ensure_space(bar_h + 10 + 48)
         self.y -= 3
         bar_top = self.y
         bar_bottom = bar_top - bar_h
@@ -370,7 +371,7 @@ def build() -> Path:
     doc.job_entry(
         "Founder & HR / Operations Lead",
         "AlSyed Autoparts -- Karachi, Pakistan",
-        "2018 - Present",
+        "2015 - 2016, 2018 - Present",
         [
             "Run a real auto-parts business end-to-end while building its technology stack -- "
             "recruitment, contracts, onboarding, payroll, and exit management.",
@@ -394,19 +395,6 @@ def build() -> Path:
             "administrative support to senior management.",
             "Gained valuable Gulf work experience and understanding of multicultural workplace "
             "environments.",
-        ],
-    )
-    doc.job_entry(
-        "HR & Operations Manager",
-        "AlSyed Autoparts -- Karachi, Pakistan",
-        "2015 - 2016",
-        [
-            "Managed full HR operations including staff recruitment, onboarding, attendance, and "
-            "payroll administration.",
-            "Developed and enforced HR policies, workplace conduct standards, and compliance "
-            "documentation.",
-            "Handled employee grievances and resolved workplace conflicts through structured "
-            "mediation.",
         ],
     )
     doc.job_entry(
