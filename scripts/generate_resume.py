@@ -371,7 +371,7 @@ def build() -> Path:
     doc.job_entry(
         "Founder & HR / Operations Lead",
         "AlSyed Autoparts -- Karachi, Pakistan",
-        "2015 - 2016, 2018 - Present",
+        "2018 - Present",
         [
             "Run a real auto-parts business end-to-end while building its technology stack -- "
             "recruitment, contracts, onboarding, payroll, and exit management.",
