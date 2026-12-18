@@ -22,7 +22,7 @@ const contactLinks = [
   {
     icon: ExternalLink,
     label: "LinkedIn",
-    value: "syed-imran-shah",
+    value: "syed-imran-shah-hr",
     href: "https://www.linkedin.com/in/syed-imran-shah-hr",
   },
   {
