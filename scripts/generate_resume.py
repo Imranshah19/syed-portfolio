@@ -500,7 +500,7 @@ def build() -> Path:
     )
 
     doc.section_header("Languages")
-    doc.paragraph("English -- Professional   |   Urdu -- Native   |   Arabic -- Basic", size=9.4)
+    doc.paragraph("English -- Professional   |   Urdu -- Native   |   Arabic -- Basic   |   German -- A1 (learning)", size=9.4)
 
     doc.section_header("References")
     doc.paragraph("Available upon request.", size=9.4)
