@@ -25,7 +25,7 @@ const projects: Project[] = [
     flagship: true,
     description:
       "Full-stack enterprise HRMS covering payroll, attendance, recruitment, performance management, asset tracking, shift scheduling, and global search. Includes MCP server integration and cross-run payroll search.",
-    metric: "116 tests passing",
+    metric: "20+ modules, 10 AI agents",
     tech: ["FastAPI", "Next.js 14", "PostgreSQL", "Redis", "Docker", "TypeScript"],
     code: "https://github.com/Imranshah19/nexa-hr",
     demo: null,
