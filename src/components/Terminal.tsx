@@ -8,7 +8,7 @@ const LINES: Line[] = [
   { type: "prompt", text: "whoami" },
   { type: "output", text: "Syed Imran Shah — AI-Powered HR Professional" },
   { type: "prompt", text: "deploy nexa-hr --production" },
-  { type: "output", text: "HRMS live ✓  116/116 tests passing" },
+  { type: "output", text: "HRMS live ✓  MCP server 48/48 tests passing" },
   { type: "prompt", text: "run nexa-hr-agents --evals" },
   { type: "output", text: "10 HR agents ready ✓  35/35 evals passing" },
   { type: "prompt", text: "check uae-compliance --wps" },
