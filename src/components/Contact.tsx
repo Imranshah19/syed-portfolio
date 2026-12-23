@@ -27,6 +27,12 @@ const contactLinks = [
   },
   {
     icon: ExternalLink,
+    label: "X (Twitter)",
+    value: "@SyedImranShahHR",
+    href: "https://x.com/SyedImranShahHR",
+  },
+  {
+    icon: ExternalLink,
     label: "GitHub",
     value: "Imranshah19",
     href: "https://github.com/Imranshah19",
